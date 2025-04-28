@@ -1,4 +1,5 @@
 import os, threading, pickle
+import fickling
 
 
 class StateManager():
@@ -22,7 +23,7 @@ class StateManager():
         if not os.path.exists(self.filename):
             return {}
         with open(self.filename, 'rb') as f:
-            return pickle.load(f)
+            return fickling.load(f)
         
     def _persist_state(self):
         with open(self.filename, 'wb') as f:

@@ -1,6 +1,6 @@
 import time
-import random
 import threading
+import secrets
 
 def main():
     threads = [
@@ -18,7 +18,7 @@ def main():
 def target(name):
     print(f'Starting thread {name}')
     while True:
-        time.sleep(30 * random.random())
+        time.sleep(30 * secrets.SystemRandom().random())
         print(f'Thread {name}, checking in')
     
 if __name__ == '__main__':
